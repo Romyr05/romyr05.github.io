@@ -3,21 +3,43 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import BackLink from "@components/BackLink.astro";
 import PageHeader from "@components/PageHeader.astro";
+import Section from "@components/Section.astro";
 import WorkRow from "@components/WorkRow.astro";
 import { WORK } from "@consts";
-import { work } from "@data/work";
-import { sortByDateDesc } from "@lib/utils";
+import { getWork, type Work } from "@lib/content";
 
-const sorted = sortByDateDesc(work, (w) => w.startDate);
+const work = await getWork();
+
+// Entries tagged "Professional" go in the first section; everything else
+// (any other tag, or no tag) is a side quest. Empty sections are not shown.
+const isProfessional = (w: Work) => w.data.tags.includes("Professional");
+const sections = [
+  {
+    id: "professional",
+    title: "Professional",
+    items: work.filter(isProfessional),
+  },
+  {
+    id: "side-quests",
+    title: "Side quests",
+    items: work.filter((w) => !isProfessional(w)),
+  },
+].filter((section) => section.items.length > 0);
 ---
 
 <Layout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
     <BackLink href="/">Home</BackLink>
     <PageHeader title={WORK.TITLE} lede={WORK.DESCRIPTION} />
-    <div class="flex flex-col gap-1.5">
-      {sorted.map((item) => (
-        <WorkRow item={item} />
+    <div class="flex flex-col gap-12">
+      {sections.map((section) => (
+        <Section id={section.id} title={section.title}>
+          <div class="flex flex-col">
+            {section.items.map((item) => (
+              <WorkRow item={item} />
+            ))}
+          </div>
+        </Section>
       ))}
     </div>
   </Container>

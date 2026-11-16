@@ -1,40 +1,54 @@
 ---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import Chip from "@components/Chip.astro";
-import type { WorkItem } from "@data/work";
+import type { Work } from "@lib/content";
 import { skills } from "@data/skills";
-import { formatDateRange, formatDuration } from "@lib/utils";
+import { formatDateRange } from "@lib/utils";
 
-type Props = { item: WorkItem };
+type Props = { item: Work };
 const { item } = Astro.props;
-const meta = [
-  item.location,
-  formatDuration(item.startDate, item.endDate),
-].filter(Boolean);
+const { data } = item;
 ---
 
 <a
   href={`/work/${item.id}`}
-  class="group hover:bg-bg-accent -mx-4 grid grid-cols-1 gap-1 rounded-lg p-4 no-underline transition-colors sm:grid-cols-[120px_1fr] sm:gap-5"
+  class="group relative grid grid-cols-[48px_1fr] items-start gap-4 pb-8 no-underline last:pb-0"
 >
-  <span class="text-muted font-mono text-xs leading-[1.9]">
-    {formatDateRange(item.startDate, item.endDate)}
-  </span>
-  <div>
-    <div class="group-hover:text-accent text-base font-semibold transition-colors">
-      {item.title} · {item.company} ↗
-    </div>
-    <div class="mt-1.5 flex flex-wrap gap-2">
-      {item.tags.map((tag) => (
-        <Chip>{tag}</Chip>
-      ))}
-    </div>
-    <div class="text-muted mt-1.5 text-sm">{meta.join(" · ")}</div>
-    {item.description && (
-      <p class="text-muted mt-2 text-[14.5px]">{item.description}</p>
+  <!-- Timeline line: from under this logo down to the next row's logo. -->
+  <span
+    class="bg-line absolute top-12 bottom-0 left-6 w-px group-last:hidden"
+    aria-hidden="true"
+  ></span>
+  <div class="bg-bg-accent border-line text-muted grid size-12 place-items-center overflow-hidden rounded-[10px] border">
+    {data.companyLogo ? (
+      <Image
+        src={data.companyLogo}
+        alt=""
+        width={96}
+        height={96}
+        class="size-full object-contain"
+      />
+    ) : (
+      <Icon name="lucide:briefcase" class="size-5" />
     )}
-    {item.skills && (
+  </div>
+  <div class="min-w-0">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+      <div class="group-hover:text-accent text-base font-semibold transition-colors">
+        {data.title}
+      </div>
+      <span class="text-muted font-mono text-xs whitespace-nowrap">
+        {formatDateRange(data.startDate, data.endDate)}
+      </span>
+    </div>
+    <div class="text-muted text-sm">
+      {[data.company, ...data.tags].join(" · ")}
+    </div>
+    {data.description && <p class="mt-2 text-[14.5px]">{data.description}</p>}
+    {data.skills.length > 0 && (
       <div class="mt-3 flex flex-wrap gap-2">
-        {item.skills.map((s) => (
+        {data.skills.map((s) => (
           <Chip>{skills[s].name}</Chip>
         ))}
       </div>

@@ -8,9 +8,8 @@ import CvItem from "@components/CvItem.astro";
 import Chip from "@components/Chip.astro";
 import { CV, PINNED_PROJECTS, PINNED_SKILLS, SITE } from "@consts";
 import { education } from "@data/education";
-import { work } from "@data/work";
 import { skills } from "@data/skills";
-import { getAchievementsForProject, getProjects } from "@lib/content";
+import { getAchievementsForProject, getProjects, getWork } from "@lib/content";
 import { formatDate, formatDateRange, pickPinned } from "@lib/utils";
 
 // Built from the same data as the rest of the site, so it never drifts.
@@ -19,6 +18,7 @@ const CV_PDF = "/cv.pdf"; // TODO: drop your PDF at public/cv.pdf
 const degrees = education.filter((e) => e.category === "Degree");
 const certs = education.filter((e) => e.category === "Certification");
 const projects = pickPinned(PINNED_PROJECTS, await getProjects(), (p) => p.id);
+const work = await getWork();
 ---
 
 <Layout title={CV.TITLE} description={CV.DESCRIPTION}>
@@ -71,9 +71,9 @@ const projects = pickPinned(PINNED_PROJECTS, await getProjects(), (p) => p.id);
     <CvSection title="Experience">
       {work.map((w) => (
         <CvItem
-          title={`${w.title} · ${w.company}`}
-          date={formatDateRange(w.startDate, w.endDate)}
-          bullets={w.highlights}
+          title={`${w.data.title} · ${w.data.company}`}
+          date={formatDateRange(w.data.startDate, w.data.endDate)}
+          bullets={w.data.highlights}
         />
       ))}
     </CvSection>

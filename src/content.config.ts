@@ -37,4 +37,47 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { projects, posts };
+// Experience. Each folder in src/content/work/<id>/index.mdx is one job (/work/<id>).
+// Only the frontmatter fields without .optional()/.default() are required; the
+// body is free-form (proof of work, photos, anything) and can be left empty.
+const work = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/work" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      company: z.string(),
+      companyURL: z.url().optional(),
+      /** Relative to the MDX file, e.g. ./logo.png (briefcase icon if left out) */
+      companyLogo: image().optional(),
+      /** Shown as pills under the title. Add a new tag here first. */
+      tags: z
+        .array(
+          z.enum([
+            "Professional",
+            "Entrepreneurship",
+            "Leadership",
+            "Volunteer",
+          ]),
+        )
+        .default([]),
+      location: z.string().optional(),
+      startDate: z.coerce.date(),
+      /** Leave out if current */
+      endDate: z.coerce.date().optional(),
+      /** One line, shown on the home page row */
+      description: z.string().optional(),
+      /** Bullets shown on the detail page ("What I worked on") and the CV */
+      highlights: z.array(z.string()).optional(),
+      skills: z.array(z.enum(skillKeys)).default([]),
+      /** Relative to the MDX file, e.g. ./photo.jpg */
+      image: image().optional(),
+      /** Certificate / recommendation link */
+      proofURL: z.url().optional(),
+      /** Blog post ids for the "in my own words" story */
+      relatedPosts: z.array(z.string()).optional(),
+      /** Project ids */
+      relatedProjects: z.array(z.string()).optional(),
+    }),
+});
+
+export const collections = { projects, posts, work };

@@ -36,12 +36,12 @@ src/
 ├─ consts.ts            # name, role, socials, nav, which items are pinned on home
 ├─ data/                # short structured records (TypeScript, type-checked)
 │  ├─ skills.ts         #   skill key → name + icon, and /skills groups
-│  ├─ work.ts           #   experience → home rows + /work + /work/<id> pages
 │  ├─ achievements.ts   #   achievements → link to a blog post write-up
 │  └─ education.ts      #   degrees + certifications
 ├─ content/             # long-form writing (MDX, schema-validated)
 │  ├─ projects/<id>/index.mdx   → /projects/<id>
-│  └─ posts/<id>/index.mdx      → /blog/<id>
+│  ├─ posts/<id>/index.mdx      → /blog/<id>
+│  └─ work/<id>/index.mdx       → /work/<id> (+ home rows, /work, /cv)
 ├─ content.config.ts    # frontmatter schemas for the folders above
 ├─ components/          # one component per UI piece (cards, rows, sidebar, ...)
 ├─ layouts/Layout.astro # <head>, header, footer
@@ -58,10 +58,14 @@ src/
 - **Blog post:** create `src/content/posts/<id>/index.mdx`.
 - **Achievement:** add an entry to `src/data/achievements.ts`; set `relatedPost`
   to a post id for the write-up and `relatedProject` to link a project.
-- **Experience:** add an entry to `src/data/work.ts`. Use `relatedPosts` for the
+- **Experience:** create `src/content/work/<id>/index.mdx` (copy an existing one).
+  The photo (`image: ./photo.jpg`), `tags` and the body are optional; put proof of
+  work (certificates, screenshots) in the body. Add the id to `PINNED_WORK` in
+  `src/consts.ts` to show it on the home page. Use `relatedPosts` for the
   "in my own words" story.
 - **Skill:** add a key to `src/data/skills.ts` (icons: [simple-icons](https://icon-sets.iconify.design/simple-icons/)).
-- **Company/school logo:** drop an SVG in `src/icons/` and set `companyLogo` / `logo` to its file name.
+- **Company logo:** put the image next to the job's `index.mdx` and set `companyLogo: ./logo.png`.
+- **School logo:** drop an SVG in `src/icons/` and set `logo` to its file name.
 - **CV PDF:** put it at `public/cv.pdf`. The `/cv` page itself is generated from the data above.
 - **Avatar:** put it in `public/images/` and set `SITE.AVATAR` in `src/consts.ts`.
 

@@ -6,14 +6,14 @@ import type { SkillKey } from "@data/skills";
 
 export const SITE: Site = {
   TITLE: "Romyr Lopez",
-  DESCRIPTION: "TODO: One-sentence description of you for search engines.",
+  DESCRIPTION: "Romyr Lopez Personal Portfolio.",
   AUTHOR: "Romyr Lopez",
   ROLE: "Computer Science Student · Developer",
   TAGLINE:
-    "TODO: I build web apps and learn by shipping them. 3rd-year CS, based in the Philippines.",
-  EMAIL: "TODO@example.com",
+    "AI/ML engineer and a fullstack developer who is interested in solving real world problems",
+  EMAIL: "romyrlopez123@gmail.com",
   GITHUB_USERNAME: "romyr05",
-  AVATAR: undefined, // TODO: e.g. "/images/avatar.png"
+  AVATAR: "/images/pfp_pic.jpg",
   SOURCE_URL: "https://github.com/romyr05/romyr05.github.io",
   NUM_PROJECTS_ON_HOMEPAGE: 4,
   NUM_WORK_ON_HOMEPAGE: 2,
@@ -28,7 +28,7 @@ export const SOCIALS: Social[] = [
   },
   {
     NAME: "LinkedIn",
-    HREF: "https://linkedin.com/in/TODO",
+    HREF: "https://www.linkedin.com/in/romyr-lopez/",
     ICON: "simple-icons:linkedin",
   },
   { NAME: "Email", HREF: `mailto:${SITE.EMAIL}`, ICON: "lucide:mail" },
@@ -85,7 +85,8 @@ export const WORK: Metadata = {
 
 export const BLOG: Metadata = {
   TITLE: "Blog",
-  DESCRIPTION: "Notes on what I'm building and learning.",
+  DESCRIPTION:
+    "Notes on what I'm building and learning and everyday realizations.",
 };
 
 export const ACHIEVEMENTS: Metadata = {

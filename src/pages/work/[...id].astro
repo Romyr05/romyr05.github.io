@@ -1,81 +1,99 @@
 ---
+import { render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import BackLink from "@components/BackLink.astro";
 import MetaLine from "@components/MetaLine.astro";
 import HeroImage from "@components/HeroImage.astro";
 import SkillChip from "@components/SkillChip.astro";
-import { work } from "@data/work";
-import { getPosts, getProjects } from "@lib/content";
+import { getPosts, getProjects, getWork } from "@lib/content";
 import { formatDateRange, formatDuration } from "@lib/utils";
 
-// One page per entry in src/data/work.ts (same pattern as the reference repo).
-export function getStaticPaths() {
+// One page per folder in src/content/work (same pattern as projects).
+export async function getStaticPaths() {
+  const work = await getWork();
   return work.map((item) => ({ params: { id: item.id }, props: { item } }));
 }
 
 const { item } = Astro.props;
-const posts = (await getPosts()).filter((p) =>
-  item.relatedPosts?.includes(p.id),
-);
+const {
+  title,
+  company,
+  companyURL,
+  tags,
+  location,
+  startDate,
+  endDate,
+  description,
+  highlights,
+  skills,
+  image,
+  proofURL,
+  relatedPosts,
+  relatedProjects,
+} = item.data;
+// The Markdown body below the frontmatter (empty if there is none).
+const { Content } = await render(item);
+
+const posts = (await getPosts()).filter((p) => relatedPosts?.includes(p.id));
 const projects = (await getProjects()).filter((p) =>
-  item.relatedProjects?.includes(p.id),
+  relatedProjects?.includes(p.id),
 );
-const typeLine = [...item.tags, item.location].filter(Boolean).join(" · ");
+const typeLine = [...tags, location].filter(Boolean).join(" · ");
 ---
 
-<Layout
-  title={`${item.title} · ${item.company}`}
-  description={item.description ?? item.company}
->
+<Layout title={`${title} · ${company}`} description={description ?? company}>
   <Container>
     <BackLink href="/work">Back to experience</BackLink>
     <article class="flex flex-col gap-7">
       <div class="flex flex-col gap-3">
         <MetaLine>
           <span>
-            {formatDateRange(item.startDate, item.endDate)} ·
-            {formatDuration(item.startDate, item.endDate)}
+            {formatDateRange(startDate, endDate)} ·
+            {formatDuration(startDate, endDate)}
           </span>
           {typeLine && <span>{typeLine}</span>}
         </MetaLine>
         <h1 class="text-[clamp(30px,6vw,44px)] leading-[1.08] font-bold tracking-[-0.03em]">
-          {item.title}
+          {title}
         </h1>
         <p class="text-muted text-lg">
-          {item.companyURL ? (
+          {companyURL ? (
             <a
-              href={item.companyURL}
+              href={companyURL}
               target="_blank"
               rel="noopener noreferrer"
               class="hover:text-accent"
             >
-              {item.company} ↗
+              {company} ↗
             </a>
           ) : (
-            item.company
+            company
           )}
         </p>
       </div>
 
-      <HeroImage
-        src={item.image}
-        alt={item.company}
-        placeholder="team photo or workspace"
-      />
+      {image && (
+        <HeroImage
+          src={image}
+          alt={company}
+          placeholder="team photo or workspace"
+        />
+      )}
 
       <div class="prose prose-site">
-        {item.description && <p>{item.description}</p>}
-        {item.highlights && (
+        {description && <p>{description}</p>}
+        {highlights && (
           <>
             <h2>What I worked on</h2>
             <ul>
-              {item.highlights.map((h) => (
+              {highlights.map((h) => (
                 <li>{h}</li>
               ))}
             </ul>
           </>
         )}
+        <Content />
         {(posts.length > 0 || projects.length > 0) && (
           <>
             <h2>In my own words</h2>
@@ -93,18 +111,18 @@ const typeLine = [...item.tags, item.location].filter(Boolean).join(" · ");
             </ul>
           </>
         )}
-        {item.proofURL && (
+        {proofURL && (
           <p>
-            <a href={item.proofURL} target="_blank" rel="noopener noreferrer">
+            <a href={proofURL} target="_blank" rel="noopener noreferrer">
               Verify (certificate) ↗
             </a>
           </p>
         )}
       </div>
 
-      {item.skills && (
+      {skills.length > 0 && (
         <div class="flex flex-wrap gap-2">
-          {item.skills.map((s) => (
+          {skills.map((s) => (
             <SkillChip skill={s} href="/skills" />
           ))}
         </div>

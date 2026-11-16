@@ -5,6 +5,7 @@ import { sortByDateDesc } from "@lib/utils";
 
 export type Project = CollectionEntry<"projects">;
 export type Post = CollectionEntry<"posts">;
+export type Work = CollectionEntry<"work">;
 
 /** Published projects, newest first. Drafts show in `astro dev` only. */
 export async function getProjects(): Promise<Project[]> {
@@ -22,6 +23,11 @@ export async function getPosts(): Promise<Post[]> {
     (p) => import.meta.env.DEV || !p.data.draft,
   );
   return sortByDateDesc(all, (p) => p.data.date);
+}
+
+/** All experience, newest first. */
+export async function getWork(): Promise<Work[]> {
+  return sortByDateDesc(await getCollection("work"), (w) => w.data.startDate);
 }
 
 /** The achievement whose write-up is this post, if any. */
