@@ -7,7 +7,6 @@ import { formatDateRange, formatDuration } from "@lib/utils";
 type Props = { item: WorkItem };
 const { item } = Astro.props;
 const meta = [
-  item.employmentType,
   item.location,
   formatDuration(item.startDate, item.endDate),
 ].filter(Boolean);
@@ -24,7 +23,12 @@ const meta = [
     <div class="group-hover:text-accent text-base font-semibold transition-colors">
       {item.title} · {item.company} ↗
     </div>
-    <div class="text-muted text-sm">{meta.join(" · ")}</div>
+    <div class="mt-1.5 flex flex-wrap gap-2">
+      {item.tags.map((tag) => (
+        <Chip>{tag}</Chip>
+      ))}
+    </div>
+    <div class="text-muted mt-1.5 text-sm">{meta.join(" · ")}</div>
     {item.description && (
       <p class="text-muted mt-2 text-[14.5px]">{item.description}</p>
     )}

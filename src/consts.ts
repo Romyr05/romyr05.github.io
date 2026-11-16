@@ -16,6 +16,7 @@ export const SITE: Site = {
   AVATAR: undefined, // TODO: e.g. "/images/avatar.png"
   SOURCE_URL: "https://github.com/romyr05/romyr05.github.io",
   NUM_PROJECTS_ON_HOMEPAGE: 4,
+  NUM_WORK_ON_HOMEPAGE: 2,
   NUM_POSTS_ON_HOMEPAGE: 3,
 };
 
@@ -75,6 +76,11 @@ export const HOME: Metadata = {
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
   DESCRIPTION: "Everything I've built, newest first.",
+};
+
+export const WORK: Metadata = {
+  TITLE: "Experience",
+  DESCRIPTION: "Where I've worked and volunteered, newest first.",
 };
 
 export const BLOG: Metadata = {

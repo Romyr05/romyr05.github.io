@@ -11,6 +11,7 @@ export type Site = {
   /** Link shown as "Source code" in the footer. */
   SOURCE_URL: string;
   NUM_PROJECTS_ON_HOMEPAGE: number;
+  NUM_WORK_ON_HOMEPAGE: number;
   NUM_POSTS_ON_HOMEPAGE: number;
 };
 

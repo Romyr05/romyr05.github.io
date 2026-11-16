@@ -36,7 +36,7 @@ src/
 ├─ consts.ts            # name, role, socials, nav, which items are pinned on home
 ├─ data/                # short structured records (TypeScript, type-checked)
 │  ├─ skills.ts         #   skill key → name + icon, and /skills groups
-│  ├─ work.ts           #   experience → home rows + /work/<id> pages
+│  ├─ work.ts           #   experience → home rows + /work + /work/<id> pages
 │  ├─ achievements.ts   #   achievements → link to a blog post write-up
 │  └─ education.ts      #   degrees + certifications
 ├─ content/             # long-form writing (MDX, schema-validated)

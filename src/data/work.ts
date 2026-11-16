@@ -1,5 +1,9 @@
 import type { SkillKey } from "@data/skills";
 
+/** The only tags an experience can have. Add a new one here first. */
+export type WorkTag =
+  "Professional" | "Entrepreneurship" | "Leadership" | "Volunteer";
+
 export type WorkItem = {
   id: string;
   title: string;
@@ -7,7 +11,8 @@ export type WorkItem = {
   companyURL?: string;
   /** Name of an SVG in src/icons/ (without .svg) */
   companyLogo?: string;
-  employmentType?: string;
+  /** Shown as pills under the title */
+  tags: WorkTag[];
   location?: string;
   /** "YYYY-MM" */
   startDate: string;
@@ -35,7 +40,7 @@ export const work: WorkItem[] = [
     title: "Web Developer Intern",
     company: "TODO: Sample Company",
     companyURL: "https://example.com",
-    employmentType: "Internship",
+    tags: ["Professional"],
     location: "Remote",
     startDate: "2026-06",
     endDate: "2026-08",
@@ -53,7 +58,7 @@ export const work: WorkItem[] = [
     id: "cs-student-org",
     title: "Tech Officer",
     company: "TODO: CS Student Org",
-    employmentType: "Organization",
+    tags: ["Leadership"],
     location: "On-site",
     startDate: "2025-08",
     description:
