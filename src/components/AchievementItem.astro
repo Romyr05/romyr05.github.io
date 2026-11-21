@@ -11,8 +11,8 @@ const description = a.relatedPost ? `${a.type} · Read the write-up →` : a.typ
 
 <ListItem
   href={a.relatedPost ? `/blog/${a.relatedPost}` : a.url}
-  eyebrow={a.position}
+  eyebrow={[a.position].flat().join(" · ")}
   title={title}
-  date={formatDate(a.date, "year")}
+  date={formatDate(a.date, a.date.length > 4 ? "month" : "year")}
   description={description}
 />

@@ -10,20 +10,18 @@ import { getWork, type Work } from "@lib/content";
 
 const work = await getWork();
 
-// Entries tagged "Professional" go in the first section; everything else
-// (any other tag, or no tag) is a side quest. Empty sections are not shown.
-const isProfessional = (w: Work) => w.data.tags.includes("Professional");
+// Each job's `category` (set in its frontmatter) picks its section.
+// `work` is already newest first, so each section's timeline is too.
+// Empty sections are not shown.
+const inCategory = (category: Work["data"]["category"]) =>
+  work.filter((w) => w.data.category === category);
 const sections = [
   {
     id: "professional",
     title: "Professional",
-    items: work.filter(isProfessional),
+    items: inCategory("Professional"),
   },
-  {
-    id: "side-quests",
-    title: "Side quests",
-    items: work.filter((w) => !isProfessional(w)),
-  },
+  { id: "volunteer", title: "Volunteer", items: inCategory("Volunteer") },
 ].filter((section) => section.items.length > 0);
 ---
 

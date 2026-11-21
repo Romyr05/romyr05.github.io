@@ -41,7 +41,7 @@ src/
 ├─ content/             # long-form writing (MDX, schema-validated)
 │  ├─ projects/<id>/index.mdx   → /projects/<id>
 │  ├─ posts/<id>/index.mdx      → /blog/<id>
-│  └─ work/<id>/index.mdx       → /work/<id> (+ home rows, /work, /cv)
+│  └─ work/<id>/index.mdx       → /work/<id> (+ home rows, /work)
 ├─ content.config.ts    # frontmatter schemas for the folders above
 ├─ components/          # one component per UI piece (cards, rows, sidebar, ...)
 ├─ layouts/Layout.astro # <head>, header, footer
@@ -66,7 +66,7 @@ src/
 - **Skill:** add a key to `src/data/skills.ts` (icons: [simple-icons](https://icon-sets.iconify.design/simple-icons/)).
 - **Company logo:** put the image next to the job's `index.mdx` and set `companyLogo: ./logo.png`.
 - **School logo:** drop an SVG in `src/icons/` and set `logo` to its file name.
-- **CV PDF:** put it at `public/cv.pdf`. The `/cv` page itself is generated from the data above.
+- **CV PDF:** put it at `public/cv.pdf`. The header's CV button links straight to it.
 - **Avatar:** put it in `public/images/` and set `SITE.AVATAR` in `src/consts.ts`.
 
 Set `draft: true` in an MDX file's frontmatter to hide it from production builds.

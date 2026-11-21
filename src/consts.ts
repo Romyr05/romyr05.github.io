@@ -39,19 +39,22 @@ export const NAV_LINKS: NavLink[] = [
   { LABEL: "projects", HREF: "/projects" },
   { LABEL: "blog", HREF: "/blog" },
   { LABEL: "achievements", HREF: "/achievements" },
-  { LABEL: "cv", HREF: "/cv" },
+  { LABEL: "cv", HREF: "/cv.pdf" }, // put the file at public/cv.pdf
 ];
 
 // Pinned ids decide what shows on the home page, in this order.
 // Ids must match a file/entry id in src/content or src/data.
 export const PINNED_PROJECTS = [
-  "campusqueue",
-  "budgetly",
-  "thesis-finder",
-  "portfolio-v1",
+  "Manobela",
+  "Project Hermes",
+  "Astra",
+  "Pagbutlak Website",
 ];
-export const PINNED_WORK = ["sample-company", "cs-student-org"];
-export const PINNED_ACHIEVEMENTS = ["university-hackathon", "regional-ctf"];
+export const PINNED_WORK = ["WorldWideShippingLogistics", "sentimo"];
+export const PINNED_ACHIEVEMENTS = [
+  "Philippine Startup Challenge 11 National Finalist",
+  "HackIloilo Champion",
+];
 /** Skills shown in the home page marquee (keys from src/data/skills.ts). */
 export const PINNED_SKILLS = [
   "typescript",
@@ -75,12 +78,12 @@ export const HOME: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "Everything I've built, newest first.",
+  DESCRIPTION: "Everything I've built and helped built.",
 };
 
 export const WORK: Metadata = {
   TITLE: "Experience",
-  DESCRIPTION: "Where I've worked and volunteered, newest first.",
+  DESCRIPTION: "Where I've worked and volunteered.",
 };
 
 export const BLOG: Metadata = {
@@ -96,10 +99,11 @@ export const ACHIEVEMENTS: Metadata = {
 
 export const SKILLS: Metadata = {
   TITLE: "Skills",
-  DESCRIPTION: "Grouped by area. The number is how many of my projects use it.",
+  DESCRIPTION:
+    "My technical skills, with the tools and technologies I use to build things.",
 };
 
 export const CV: Metadata = {
   TITLE: "CV",
-  DESCRIPTION: "My CV as a web page, with a PDF version.",
+  DESCRIPTION: "Pdf",
 };

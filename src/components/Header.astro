@@ -3,42 +3,48 @@ import { NAV_LINKS } from "@consts";
 import ThemeToggle from "@components/ThemeToggle.astro";
 import Search from "@components/Search.astro";
 
-const brand = "Romyr Portfolio"; // TODO: header brand text
+const brand = "Romyr";
 const path = Astro.url.pathname;
 ---
 
-<header class="border-line bg-bg sticky top-0 z-10 -mx-4 border-b px-4">
-  <div class="mx-auto flex h-(--header-h) max-w-[1120px] items-center justify-end gap-4 sm:justify-between">
+<!--
+  The header strip itself is transparent and ignores clicks; only the
+  floating pill inside it is visible and interactive.
+-->
+<header class="pointer-events-none sticky top-0 z-10 flex h-(--header-h) items-center justify-center">
+  <nav
+    aria-label="Pages"
+    class="border-line bg-bg/75 pointer-events-auto flex items-center gap-0.5 rounded-full border py-1 pr-1 pl-1.5 shadow-sm backdrop-blur-md sm:gap-1 sm:pl-4"
+  >
     <a
       href="/"
-      class="hidden font-mono text-[15px] font-semibold no-underline sm:block"
+      class="text-fg mr-2 hidden text-[15px] font-semibold tracking-tight no-underline sm:block"
     >
       {brand}
     </a>
-    <nav aria-label="Pages" class="flex items-center gap-0.5 sm:gap-1">
-      {NAV_LINKS.map((link) => {
-        const active = path.startsWith(link.HREF);
-        const isCv = link.HREF === "/cv";
-        return (
-          <a
-            href={link.HREF}
-            aria-current={active ? "page" : undefined}
-            class:list={[
-              "hover:bg-bg-accent hover:text-fg rounded-md px-1.5 py-1.5 font-mono text-xs no-underline sm:px-2.5 sm:text-[13.5px]",
-              active || isCv ? "text-fg" : "text-muted",
-              isCv && "border-line hover:border-accent border",
-            ]}
-          >
-            {link.LABEL}
-          </a>
-        );
-      })}
-      <span class="ml-1 sm:ml-1.5">
-        <Search />
-      </span>
-      <span class="ml-1 sm:ml-1.5">
-        <ThemeToggle />
-      </span>
-    </nav>
-  </div>
+    {NAV_LINKS.map((link) => {
+      const active = path.startsWith(link.HREF);
+      const isCv = link.HREF === "/cv.pdf";
+      return (
+        <a
+          href={link.HREF}
+          target={isCv ? "_blank" : undefined}
+          rel={isCv ? "noopener" : undefined}
+          aria-current={active ? "page" : undefined}
+          class:list={[
+            "rounded-full px-2 py-1.5 text-xs font-medium no-underline transition-colors sm:px-3 sm:text-sm",
+            isCv
+              ? "bg-fg text-bg uppercase hover:opacity-85"
+              : active
+                ? "bg-bg-accent text-fg capitalize"
+                : "text-muted hover:text-fg capitalize",
+          ]}
+        >
+          {link.LABEL}
+        </a>
+      );
+    })}
+    <Search />
+    <ThemeToggle />
+  </nav>
 </header>

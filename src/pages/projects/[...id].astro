@@ -82,7 +82,7 @@ const hasRelated = relatedPosts.length > 0 || relatedAchievements.length > 0;
               {relatedAchievements.map((a) => (
                 <li>
                   <a href={a.relatedPost ? `/blog/${a.relatedPost}` : a.url}>
-                    {a.position} · {a.title}
+                    {[a.position].flat().join(" · ")} · {a.title}
                   </a>
                 </li>
               ))}

@@ -6,7 +6,7 @@ import MoreLink from "@components/MoreLink.astro";
 import WorkRow from "@components/WorkRow.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import StackMarquee from "@components/StackMarquee.astro";
-import AchievementItem from "@components/AchievementItem.astro";
+import AchievementCard from "@components/AchievementCard.astro";
 import EducationCard from "@components/EducationCard.astro";
 import CertRail from "@components/CertRail.astro";
 import PostItem from "@components/PostItem.astro";
@@ -22,7 +22,7 @@ import {
 import { achievements } from "@data/achievements";
 import { education } from "@data/education";
 import { getPosts, getProjects, getWork } from "@lib/content";
-import { pickPinned } from "@lib/utils";
+import { pickPinned, sortByDateDesc } from "@lib/utils";
 
 const allProjects = await getProjects();
 const projects = pickPinned(PINNED_PROJECTS, allProjects, (p) => p.id).slice(
@@ -30,10 +30,11 @@ const projects = pickPinned(PINNED_PROJECTS, allProjects, (p) => p.id).slice(
   SITE.NUM_PROJECTS_ON_HOMEPAGE,
 );
 const posts = (await getPosts()).slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
-const pinnedWork = pickPinned(PINNED_WORK, await getWork(), (w) => w.id).slice(
-  0,
-  SITE.NUM_WORK_ON_HOMEPAGE,
-);
+// PINNED_WORK picks which jobs show; their start dates decide the order (newest first).
+const pinnedWork = sortByDateDesc(
+  pickPinned(PINNED_WORK, await getWork(), (w) => w.id),
+  (w) => w.data.startDate,
+).slice(0, SITE.NUM_WORK_ON_HOMEPAGE);
 const pinnedAchievements = pickPinned(
   PINNED_ACHIEVEMENTS,
   achievements,
@@ -94,9 +95,9 @@ const navSections = [
       </Section>
 
       <Section id="achievements" title="Achievements">
-        <div class="flex flex-col">
+        <div class="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
           {pinnedAchievements.map((a) => (
-            <AchievementItem achievement={a} />
+            <AchievementCard achievement={a} />
           ))}
         </div>
         <MoreLink href="/achievements">All achievements</MoreLink>

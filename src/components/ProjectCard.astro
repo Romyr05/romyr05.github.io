@@ -1,43 +1,87 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import SkillIcon from "@components/SkillIcon.astro";
+import Chip from "@components/Chip.astro";
+import { skills as skillData, type Skill } from "@data/skills";
 import type { Project } from "@lib/content";
 
 type Props = { project: Project };
 const { project } = Astro.props;
 const { title, description, image, demoURL, repoURL, skills } = project.data;
+
+const buttonClass =
+  "border-line text-fg hover:border-accent hover:text-accent relative z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium no-underline transition-colors";
 ---
 
-<a
-  href={`/projects/${project.id}`}
-  class="group border-line hover:border-accent flex flex-col overflow-hidden rounded-xl border no-underline transition-colors"
->
+<!--
+  "Stretched link": the title link's ::after covers the whole card, so a
+  click anywhere opens the project page. The Live/Code buttons sit above
+  that layer (relative z-10), so they open their own URLs instead.
+  This avoids nesting links, which is invalid HTML.
+-->
+<article class="group border-line hover:border-accent relative flex flex-col overflow-hidden rounded-xl border transition-colors">
   {image ? (
     <Image
       src={image}
-      alt={title}
+      alt=""
       width={640}
       class="border-line aspect-[16/10] w-full border-b object-cover"
     />
   ) : (
     <div class="shot border-line aspect-[16/10] border-b">preview image</div>
   )}
-  <div class="flex flex-col gap-1 px-4 pt-3.5 pb-4">
+  <div class="flex flex-1 flex-col gap-1 px-4 pt-3.5 pb-4">
     <h3 class="group-hover:text-accent text-base font-semibold transition-colors">
-      {title}
+      <a
+        href={`/projects/${project.id}`}
+        class="text-inherit no-underline after:absolute after:inset-0"
+      >
+        {title}
+      </a>
     </h3>
     <p class="text-muted text-sm">{description}</p>
-    <div class="text-muted mt-2 flex items-center gap-1.5">
-      {demoURL && (
-        <Icon name="lucide:external-link" class="size-4" title="Live demo" />
-      )}
-      {repoURL && (
-        <Icon name="simple-icons:github" class="size-4" title="Repository" />
-      )}
-      {skills.slice(0, 3).map((s) => (
-        <SkillIcon skill={s} />
-      ))}
-    </div>
+    {skills.length > 0 && (
+      <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Tech stack">
+        {skills.slice(0, 3).map((s) => (
+          <li>
+            <Chip>{(skillData[s] as Skill).name}</Chip>
+          </li>
+        ))}
+      </ul>
+    )}
+    {(demoURL || repoURL) && (
+      <div class="mt-auto flex gap-2 pt-3">
+        {demoURL && (
+          <a
+            href={demoURL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={buttonClass}
+          >
+            Live
+            <Icon
+              name="lucide:arrow-up-right"
+              class="size-3.5"
+              aria-hidden="true"
+            />
+          </a>
+        )}
+        {repoURL && (
+          <a
+            href={repoURL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={buttonClass}
+          >
+            <Icon
+              name="simple-icons:github"
+              class="size-3.5"
+              aria-hidden="true"
+            />
+            Code
+          </a>
+        )}
+      </div>
+    )}
   </div>
-</a>
+</article>

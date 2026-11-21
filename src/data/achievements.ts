@@ -2,43 +2,114 @@ export type Achievement = {
   id: string;
   title: string;
   organizer?: string;
-  /** e.g. "Champion", "Finalist", "Dean's Lister" */
-  position: string;
-  type: "Hackathon" | "CTF" | "Competition" | "Academic" | "Award" | "Other";
+  /** e.g. "Champion", or a list like ["Regional Champion", "National Qualifiers"] for one bubble each */
+  position: string | string[];
+  type:
+    | "Hackathon"
+    | "CTF"
+    | "Competition"
+    | "Olympiad"
+    | "Academic"
+    | "Award"
+    | "Startup Competition"
+    | "Other";
   /** "YYYY-MM-DD" or "YYYY-MM" or "YYYY" */
   date: string;
+  /** One sentence on what you did or how you placed */
+  description?: string;
+  /** Path under /public, e.g. "/images/achievements/my-photo.jpg" */
+  image?: string;
   url?: string;
   /** Blog post id with the write-up */
   relatedPost?: string;
   /** Project id built for this */
   relatedProject?: string;
+  /** Show as a big card in the Highlights row on /achievements */
+  featured?: boolean;
 };
 
-// TODO: replace with your achievements (newest first).
 export const achievements: Achievement[] = [
   {
-    id: "university-hackathon",
-    title: "TODO: University Hackathon 2026",
-    organizer: "TODO: CS Society",
+    id: "psc11",
+    title: "Philippine Startup Challenge 11",
+    position: ["Regional Champion", "National Qualifiers"],
+    type: "Startup Competition",
+    date: "2026-10",
+    description: "Regional Champion and a National Qualifier",
+    featured: true,
+    image: "TODO",
+  },
+  {
+    id: "hackiloilo2026",
+    title: "Hack Iloilo 2026",
     position: "Champion",
     type: "Hackathon",
-    date: "2026-03-14",
-    relatedPost: "university-hackathon-2026",
-    relatedProject: "campusqueue",
+    date: "2026-10",
+    description: "Champion in Hack Iloilo 2026",
+    featured: true,
+    image: "TODO",
   },
   {
-    id: "regional-ctf",
-    title: "TODO: Regional Capture the Flag",
-    organizer: "TODO: Sample Org",
-    position: "Finalist",
+    id: "reph-hack-2026",
+    title: "RELX AI Summit 2026",
+    position: "1st Runner-Up",
+    type: "Hackathon",
+    date: "2026-10",
+    description: "1st runner up in the RELX AI Summit 2026",
+    featured: true,
+    image: "TODO",
+  },
+  {
+    id: "cybersec-ctf",
+    title: "Hack4Gov 5 Cybersecurity CTF",
+    position: "1st Runner-Up",
     type: "CTF",
-    date: "2025-11-20",
+    date: "2026-10",
+    description:
+      "Secured 1st runner-up in a regional cybersecurity capture-the-flag competition.",
+    featured: true,
+    image: "/images/achievements/cybersec-ctf.jpg",
   },
   {
-    id: "deans-list",
-    title: "TODO: 1st Semester, AY 2025–2026",
-    position: "Dean's Lister",
-    type: "Academic",
-    date: "2025-12",
+    id: "quantum-computing-ctf",
+    title: "Quantum Computing CTF",
+    position: "Champion",
+    type: "Hackathon",
+    date: "2026-07",
+    description:
+      "Champion in the Philippines' first quantum-themed CTF competition.",
+    featured: true,
+    image: "/images/achievements/quantum-computing-ctf.jpg",
+  },
+  {
+    id: "cpu-tracktech",
+    title: "CPU TrackTech",
+    position: "Champion",
+    type: "Hackathon",
+    date: "2026-01",
+    description:
+      "Champion in a regional hackathon with an AI-powered monitoring application.",
+    featured: true,
+    image: "/images/achievements/cpu-tracktech.jpg",
+  },
+  {
+    id: "cybersec-ctf",
+    title: "Hack4Gov Cybersecurity CTF",
+    position: "1st Runner-Up",
+    type: "CTF",
+    date: "2025-10",
+    description:
+      "Secured 1st runner-up in a regional cybersecurity capture-the-flag competition.",
+    featured: true,
+    image: "/images/achievements/cybersec-ctf.jpg",
+  },
+  {
+    id: "noi-ph",
+    title: "National Olympiad in Informatics (NOI.PH)",
+    position: "Participant",
+    type: "Olympiad",
+    date: "2024",
+    description:
+      "Participated in the National Olympiad in Informatics Philippines.",
   },
 ];

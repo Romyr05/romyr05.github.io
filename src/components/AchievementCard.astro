@@ -1,0 +1,55 @@
+---
+import type { Achievement } from "@data/achievements";
+import { formatDate } from "@lib/utils";
+
+/** Homepage card: optional photo, placement badge + year, title, description. */
+type Props = { achievement: Achievement };
+const { achievement: a } = Astro.props;
+
+// A specific write-up wins, then an external URL; otherwise the blog list.
+const href = a.relatedPost ? `/blog/${a.relatedPost}` : (a.url ?? "/blog");
+const linkText = a.relatedPost
+  ? "Read the write-up →"
+  : a.url
+    ? "Learn more ↗"
+    : "Read the blog →";
+const positions = [a.position].flat();
+const meta = a.organizer ? `${a.organizer} · ${a.type}` : a.type;
+---
+
+<a
+  href={href}
+  class="group border-line hover:border-accent flex flex-col overflow-hidden rounded-xl border no-underline transition-colors"
+>
+  {/* Skip placeholders like "TODO" so no broken image shows */}
+  {a.image?.startsWith("/") && (
+    <img
+      src={a.image}
+      alt=""
+      loading="lazy"
+      class="border-line aspect-[16/10] w-full border-b object-cover"
+    />
+  )}
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5">
+        {positions.map((p) => (
+          <span class="border-accent/40 bg-accent/10 text-fg rounded-full border px-2.5 py-1 text-xs font-semibold">
+            {p}
+          </span>
+        ))}
+      </div>
+      <span class="text-muted shrink-0 font-mono text-xs">
+        {formatDate(a.date, a.date.length > 4 ? "month" : "year")}
+      </span>
+    </div>
+    <div class="flex flex-col gap-1">
+      <h3 class="group-hover:text-accent text-base leading-snug font-semibold transition-colors">
+        {a.title}
+      </h3>
+      {a.description && <p class="text-fg-accent text-sm">{a.description}</p>}
+      <p class="text-muted text-xs">{meta}</p>
+    </div>
+    <span class="text-accent mt-auto text-sm">{linkText}</span>
+  </div>
+</a>

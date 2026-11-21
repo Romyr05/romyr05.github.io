@@ -32,18 +32,8 @@ export const education: EducationItem[] = [
     description: "Relevant: Data Structures, Databases, Software Engineering",
   },
   {
-    id: "pisay",
-    title: "Highschool Diploma",
-    category: "Degree",
-    institution: "Philippine Science High School Western Visayas Campus",
-    startDate: "2018",
-    endDate: "2024",
-    description:
-      "Relevant: Critical Thinking and General Problem Solving Skills",
-  },
-  {
-    id: "aws-cloud-practitioner",
-    title: "Cloud Practitioner",
+    id: "data-engineering",
+    title: "Associate Data Engineer",
     category: "Certification",
     provider: "Amazon Web Services",
     endDate: "2026",

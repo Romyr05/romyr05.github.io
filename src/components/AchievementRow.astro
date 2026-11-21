@@ -1,0 +1,58 @@
+---
+import type { Achievement } from "@data/achievements";
+import { toDate } from "@lib/utils";
+
+/** One entry on the /achievements timeline: a dot on the year's vertical line, then details. */
+type Props = { achievement: Achievement };
+const { achievement: a } = Astro.props;
+
+// The year is already the section heading, so only show the month (if the date has one).
+const month =
+  a.date.length > 4
+    ? toDate(a.date).toLocaleDateString("en-US", {
+        month: "short",
+        timeZone: "UTC",
+      })
+    : "";
+const meta = [a.organizer, a.type].filter(Boolean).join(" • ");
+
+const links = [
+  a.relatedProject && {
+    href: `/projects/${a.relatedProject}`,
+    label: "Case study",
+  },
+  a.relatedPost && { href: `/blog/${a.relatedPost}`, label: "Post" },
+  a.url && { href: a.url, label: "Link" },
+].filter(Boolean) as { href: string; label: string }[];
+---
+
+<li class="relative pb-8 pl-6 last:pb-0">
+  <!-- The dot sits on the parent <ol>'s left border, which is the timeline line -->
+  <span class="bg-accent ring-bg absolute top-1.5 -left-[5px] size-2.5 rounded-full ring-4"></span>
+  <div class="flex flex-col gap-1">
+    {month && <span class="text-muted font-mono text-xs">{month}</span>}
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <h3 class="text-base leading-snug font-semibold">{a.title}</h3>
+      {[a.position].flat().map((p) => (
+        <span class="bg-bg-accent text-fg rounded-full px-2.5 py-0.5 text-xs font-semibold">
+          {p}
+        </span>
+      ))}
+    </div>
+    <p class="text-muted text-sm">{meta}</p>
+    {a.description && <p class="text-fg-accent text-sm">{a.description}</p>}
+    {links.length > 0 && (
+      <p class="text-muted text-sm">
+        Read{" "}
+        {links.map((l, i) => (
+          <>
+            {i > 0 && " • "}
+            <a href={l.href} class="text-fg underline underline-offset-2">
+              {l.label}
+            </a>
+          </>
+        ))}
+      </p>
+    )}
+  </div>
+</li>

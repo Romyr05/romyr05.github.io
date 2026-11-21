@@ -3,22 +3,98 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import BackLink from "@components/BackLink.astro";
 import PageHeader from "@components/PageHeader.astro";
-import AchievementItem from "@components/AchievementItem.astro";
+import AchievementCard from "@components/AchievementCard.astro";
+import AchievementRow from "@components/AchievementRow.astro";
 import { ACHIEVEMENTS } from "@consts";
 import { achievements } from "@data/achievements";
 import { sortByDateDesc } from "@lib/utils";
 
 const sorted = sortByDateDesc(achievements, (a) => a.date);
+const featured = sorted.filter((a) => a.featured);
+const arrow =
+  "border-line hover:border-accent grid size-8 place-items-center rounded-full border text-sm transition-colors disabled:pointer-events-none disabled:opacity-30";
+
+// Group by the first 4 characters of the date ("2026-03" -> "2026").
+// Already newest-first, so the years come out in descending order too.
+const byYear = new Map<string, typeof sorted>();
+for (const a of sorted) {
+  const year = a.date.slice(0, 4);
+  byYear.set(year, [...(byYear.get(year) ?? []), a]);
+}
 ---
 
 <Layout title={ACHIEVEMENTS.TITLE} description={ACHIEVEMENTS.DESCRIPTION}>
   <Container>
     <BackLink href="/">Home</BackLink>
     <PageHeader title={ACHIEVEMENTS.TITLE} lede={ACHIEVEMENTS.DESCRIPTION} />
-    <div class="flex flex-col">
-      {sorted.map((a) => (
-        <AchievementItem achievement={a} />
-      ))}
-    </div>
+    {featured.length > 0 && (
+      <section class="mb-12">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="text-xl font-semibold">Highlights</h2>
+          <div class="flex gap-2">
+            <button
+              id="hl-prev"
+              type="button"
+              aria-label="Previous highlights"
+              class={arrow}
+            >
+              ←
+            </button>
+            <button
+              id="hl-next"
+              type="button"
+              aria-label="Next highlights"
+              class={arrow}
+            >
+              →
+            </button>
+          </div>
+        </div>
+        <div
+          id="hl-track"
+          class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none]"
+        >
+          {featured.map((a) => (
+            <div class="flex w-[85%] shrink-0 snap-start min-[560px]:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)]">
+              <AchievementCard achievement={a} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {[...byYear].map(([year, items]) => (
+      <section class="mb-10">
+        <h2 class="mb-4 text-xl font-semibold">{year}</h2>
+        <ol class="border-line ml-1.5 border-l">
+          {items.map((a) => (
+            <AchievementRow achievement={a} />
+          ))}
+        </ol>
+      </section>
+    ))}
   </Container>
 </Layout>
+
+<script>
+  // Arrow buttons scroll the Highlights row by one card; scroll-snap lines it up.
+  const track = document.getElementById("hl-track");
+  const prev = document.getElementById("hl-prev") as HTMLButtonElement | null;
+  const next = document.getElementById("hl-next") as HTMLButtonElement | null;
+
+  if (track && prev && next) {
+    const step = () =>
+      (track.firstElementChild as HTMLElement).offsetWidth + 16; // card + gap-4
+    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => track.scrollBy({ left: step() }));
+
+    // Grey out an arrow when there's nothing more to scroll in that direction.
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    };
+    track.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

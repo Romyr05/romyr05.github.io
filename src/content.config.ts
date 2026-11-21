@@ -49,14 +49,19 @@ const work = defineCollection({
       companyURL: z.url().optional(),
       /** Relative to the MDX file, e.g. ./logo.png (briefcase icon if left out) */
       companyLogo: image().optional(),
+      /** Which section of /work this job is listed under */
+      category: z.enum(["Professional", "Volunteer"]),
       /** Shown as pills under the title. Add a new tag here first. */
       tags: z
         .array(
           z.enum([
             "Professional",
             "Entrepreneurship",
+            "Startup",
             "Leadership",
             "Volunteer",
+            "Internship",
+            "Remote",
           ]),
         )
         .default([]),

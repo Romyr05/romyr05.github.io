@@ -6,9 +6,6 @@ import PageHeader from "@components/PageHeader.astro";
 import SkillChip from "@components/SkillChip.astro";
 import { SKILLS } from "@consts";
 import { skillGroups } from "@data/skills";
-import { countSkillUsage, getProjects } from "@lib/content";
-
-const counts = countSkillUsage(await getProjects());
 ---
 
 <Layout title={SKILLS.TITLE} description={SKILLS.DESCRIPTION}>
@@ -23,7 +20,7 @@ const counts = countSkillUsage(await getProjects());
           </h2>
           <div class="flex flex-wrap gap-2">
             {keys.map((s) => (
-              <SkillChip skill={s} href="/projects" count={counts[s] ?? 0} />
+              <SkillChip skill={s} />
             ))}
           </div>
         </div>

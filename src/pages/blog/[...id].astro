@@ -43,7 +43,7 @@ const context = achievement
       <div class="flex flex-col gap-3">
         {achievement && (
           <span class="text-accent font-mono text-[11px] leading-none font-medium tracking-[.08em] uppercase">
-            Achievement · {achievement.position}
+            Achievement · {[achievement.position].flat().join(" · ")}
           </span>
         )}
         <h1 class="text-[clamp(30px,6vw,44px)] leading-[1.08] font-bold tracking-[-0.03em]">
