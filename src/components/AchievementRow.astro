@@ -7,13 +7,14 @@ type Props = { achievement: Achievement };
 const { achievement: a } = Astro.props;
 
 // The year is already the section heading, so only show the month (if the date has one).
+const shortMonth = (d: string) =>
+  toDate(d).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+const startMonth = a.date.length > 4 ? shortMonth(a.date) : "";
+// With an end date, show a range like "Oct – Nov".
 const month =
-  a.date.length > 4
-    ? toDate(a.date).toLocaleDateString("en-US", {
-        month: "short",
-        timeZone: "UTC",
-      })
-    : "";
+  startMonth && a.endDate
+    ? `${startMonth} – ${shortMonth(a.endDate)}`
+    : startMonth;
 const meta = [a.organizer, a.type].filter(Boolean).join(" • ");
 
 const links = [

@@ -1,6 +1,6 @@
 ---
 import type { Achievement } from "@data/achievements";
-import { formatDate } from "@lib/utils";
+import { formatDate, formatDateRange } from "@lib/utils";
 
 /** Homepage card: optional photo, placement badge + year, title, description. */
 type Props = { achievement: Achievement };
@@ -31,8 +31,8 @@ const meta = a.organizer ? `${a.organizer} · ${a.type}` : a.type;
     />
   )}
   <div class="flex flex-1 flex-col gap-3 p-4">
-    <div class="flex items-center justify-between gap-3">
-      <div class="flex flex-wrap gap-1.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex gap-1.5">
         {positions.map((p) => (
           <span class="border-accent/40 bg-accent/10 text-fg rounded-full border px-2.5 py-1 text-xs font-semibold">
             {p}
@@ -40,7 +40,9 @@ const meta = a.organizer ? `${a.organizer} · ${a.type}` : a.type;
         ))}
       </div>
       <span class="text-muted shrink-0 font-mono text-xs">
-        {formatDate(a.date, a.date.length > 4 ? "month" : "year")}
+        {a.endDate
+          ? formatDateRange(a.date, a.endDate)
+          : formatDate(a.date, a.date.length > 4 ? "month" : "year")}
       </span>
     </div>
     <div class="flex flex-col gap-1">

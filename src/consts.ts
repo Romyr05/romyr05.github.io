@@ -32,6 +32,11 @@ export const SOCIALS: Social[] = [
     ICON: "simple-icons:linkedin",
   },
   { NAME: "Email", HREF: `mailto:${SITE.EMAIL}`, ICON: "lucide:mail" },
+  {
+    NAME: "Iloilo, Philippines",
+    HREF: "https://maps.google.com/?q=Iloilo,+Philippines",
+    ICON: "lucide:map-pin",
+  },
 ];
 
 /** Top header links (the mockup's page links). */
@@ -45,16 +50,13 @@ export const NAV_LINKS: NavLink[] = [
 // Pinned ids decide what shows on the home page, in this order.
 // Ids must match a file/entry id in src/content or src/data.
 export const PINNED_PROJECTS = [
-  "Manobela",
-  "Project Hermes",
-  "Astra",
-  "Pagbutlak Website",
+  "manobela",
+  "project-hermes",
+  "astra",
+  "pagbutlak",
 ];
-export const PINNED_WORK = ["WorldWideShippingLogistics", "sentimo"];
-export const PINNED_ACHIEVEMENTS = [
-  "Philippine Startup Challenge 11 National Finalist",
-  "HackIloilo Champion",
-];
+export const PINNED_WORK = ["wsl", "sentimo"];
+export const PINNED_ACHIEVEMENTS = ["psc11", "hackiloilo2026"];
 /** Skills shown in the home page marquee (keys from src/data/skills.ts). */
 export const PINNED_SKILLS = [
   "typescript",

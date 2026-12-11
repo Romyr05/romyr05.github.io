@@ -31,6 +31,19 @@ export const skills = {
   n8n: { name: "n8n", icon: "simple-icons:n8n" },
   git: { name: "Git", icon: "simple-icons:git" },
   figma: { name: "Figma", icon: "simple-icons:figma" },
+  c: { name: "C", icon: "simple-icons:c" },
+  sql: { name: "SQL" },
+  solidity: { name: "Solidity", icon: "simple-icons:solidity" },
+  expo: { name: "Expo", icon: "simple-icons:expo" },
+  github: { name: "GitHub", icon: "simple-icons:github" },
+  canva: { name: "Canva", icon: "simple-icons:canva" },
+  tesseract: { name: "Tesseract OCR" },
+  pillow: { name: "Pillow" },
+  computerVision: { name: "Computer Vision" },
+  machineLearning: { name: "Machine Learning" },
+  dataEngineering: { name: "Data Engineering" },
+  dataScience: { name: "Data Science" },
+  agile: { name: "Agile" },
 } as const satisfies Record<string, Skill>;
 
 export type SkillKey = keyof typeof skills;
@@ -39,12 +52,27 @@ export const skillKeys = Object.keys(skills) as [SkillKey, ...SkillKey[]];
 
 /** Groups shown on /skills, in this order. */
 export const skillGroups = {
-  Languages: ["typescript", "javascript", "python", "java"],
-  Frontend: ["react", "nextjs", "astro", "tailwind", "html", "css"],
+  Languages: [
+    "typescript",
+    "javascript",
+    "python",
+    "java",
+    "c",
+    "sql",
+    "solidity",
+  ],
+  Frontend: ["react", "nextjs", "astro", "tailwind", "html", "css", "expo"],
   Backend: ["nodejs", "express", "fastapi"],
   Databases: ["postgresql", "supabase", "firebase"],
   "DevOps / Cloud": ["aws", "docker", "vercel", "githubActions"],
-  "AI / ML": ["pandas", "sklearn"],
+  "AI / ML": ["pandas", "sklearn", "tesseract", "pillow"],
   Automation: ["n8n"],
-  Tools: ["git", "figma"],
+  Tools: ["git", "github", "figma", "canva"],
+  Learning: [
+    "dataEngineering",
+    "dataScience",
+    "computerVision",
+    "machineLearning",
+    "agile",
+  ],
 } satisfies Record<string, readonly SkillKey[]>;
