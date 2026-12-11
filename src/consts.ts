@@ -20,6 +20,9 @@ export const SITE: Site = {
   NUM_POSTS_ON_HOMEPAGE: 3,
 };
 
+/** false: every project/blog/work write-up shows src/pages/coming-soon.astro instead. */
+export const WRITEUPS_READY: boolean = false;
+
 export const SOCIALS: Social[] = [
   {
     NAME: "GitHub",

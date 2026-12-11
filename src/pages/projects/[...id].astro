@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import { WRITEUPS_READY } from "@consts";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import BackLink from "@components/BackLink.astro";
@@ -16,6 +17,8 @@ export async function getStaticPaths() {
     props: { project },
   }));
 }
+
+if (!WRITEUPS_READY) return Astro.rewrite("/coming-soon");
 
 const { project } = Astro.props;
 const {
