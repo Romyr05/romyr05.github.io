@@ -1,7 +1,6 @@
 # Romyr Lopez — Portfolio
 
 Personal site built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
-Structure modelled on [andrianllmm.github.io](https://github.com/andrianllmm/andrianllmm.github.io).
 
 ## Quick start
 
