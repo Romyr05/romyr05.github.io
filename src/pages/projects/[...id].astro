@@ -18,7 +18,7 @@ export async function getStaticPaths() {
   }));
 }
 
-if (!WRITEUPS_READY) return Astro.rewrite("/coming-soon");
+if (!WRITEUPS_READY) return Astro.rewrite("/404");
 
 const { project } = Astro.props;
 const {

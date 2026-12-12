@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   return work.map((item) => ({ params: { id: item.id }, props: { item } }));
 }
 
-if (!WRITEUPS_READY) return Astro.rewrite("/coming-soon");
+if (!WRITEUPS_READY) return Astro.rewrite("/404");
 
 const { item } = Astro.props;
 const {
