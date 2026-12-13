@@ -17,6 +17,7 @@ import {
   PINNED_PROJECTS,
   PINNED_SKILLS,
   PINNED_WORK,
+  SHOW_BLOG,
   SITE,
 } from "@consts";
 import { achievements } from "@data/achievements";
@@ -29,7 +30,9 @@ const projects = pickPinned(PINNED_PROJECTS, allProjects, (p) => p.id).slice(
   0,
   SITE.NUM_PROJECTS_ON_HOMEPAGE,
 );
-const posts = (await getPosts()).slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+const posts = SHOW_BLOG
+  ? (await getPosts()).slice(0, SITE.NUM_POSTS_ON_HOMEPAGE)
+  : [];
 // PINNED_WORK picks which jobs show; their start dates decide the order (newest first).
 const pinnedWork = sortByDateDesc(
   pickPinned(PINNED_WORK, await getWork(), (w) => w.id),
@@ -49,7 +52,7 @@ const navSections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "achievements", label: "Achievements" },
-  { id: "blog", label: "Blog" },
+  ...(SHOW_BLOG ? [{ id: "blog", label: "Blog" }] : []),
 ];
 ---
 
@@ -115,14 +118,16 @@ const navSections = [
         <CertRail items={certs} />
       </Section>
 
-      <Section id="blog" title="Blog">
-        <div class="flex flex-col">
-          {posts.map((post) => (
-            <PostItem post={post} />
-          ))}
-        </div>
-        <MoreLink href="/blog">All posts</MoreLink>
-      </Section>
+      {SHOW_BLOG && (
+        <Section id="blog" title="Blog">
+          <div class="flex flex-col">
+            {posts.map((post) => (
+              <PostItem post={post} />
+            ))}
+          </div>
+          <MoreLink href="/blog">All posts</MoreLink>
+        </Section>
+      )}
 
       <Section id="github" title="GitHub">
         <GithubContributions />

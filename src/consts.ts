@@ -16,12 +16,15 @@ export const SITE: Site = {
   AVATAR: "/images/pfp_pic.jpg",
   SOURCE_URL: "https://github.com/romyr05/romyr05.github.io",
   NUM_PROJECTS_ON_HOMEPAGE: 4,
-  NUM_WORK_ON_HOMEPAGE: 2,
+  NUM_WORK_ON_HOMEPAGE: 3,
   NUM_POSTS_ON_HOMEPAGE: 3,
 };
 
 /** false: every project/blog/work write-up shows src/pages/404.astro instead. */
 export const WRITEUPS_READY: boolean = false;
+
+/** false: hides the blog link in the header and the blog section on the home page. */
+export const SHOW_BLOG: boolean = false;
 
 export const SOCIALS: Social[] = [
   {
@@ -45,7 +48,7 @@ export const SOCIALS: Social[] = [
 /** Top header links (the mockup's page links). */
 export const NAV_LINKS: NavLink[] = [
   { LABEL: "projects", HREF: "/projects" },
-  { LABEL: "blog", HREF: "/blog" },
+  ...(SHOW_BLOG ? [{ LABEL: "blog", HREF: "/blog" }] : []),
   { LABEL: "achievements", HREF: "/achievements" },
   { LABEL: "cv", HREF: "/cv.pdf" }, // put the file at public/cv.pdf
 ];
@@ -58,7 +61,7 @@ export const PINNED_PROJECTS = [
   "astra",
   "pagbutlak",
 ];
-export const PINNED_WORK = ["wsl", "sentimo"];
+export const PINNED_WORK = ["flyrank", "wsl", "sentimo"];
 export const PINNED_ACHIEVEMENTS = ["psc11", "hackiloilo2026"];
 /** Skills shown in the home page marquee (keys from src/data/skills.ts). */
 export const PINNED_SKILLS = [
