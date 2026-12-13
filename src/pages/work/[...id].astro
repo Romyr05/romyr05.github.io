@@ -43,9 +43,12 @@ const projects = (await getProjects()).filter((p) =>
   relatedProjects?.includes(p.id),
 );
 const typeLine = [...tags, location].filter(Boolean).join(" · ");
+const metaDescription = Array.isArray(description)
+  ? description.join(" ")
+  : (description ?? company);
 ---
 
-<Layout title={`${title} · ${company}`} description={description ?? company}>
+<Layout title={`${title} · ${company}`} description={metaDescription}>
   <Container>
     <BackLink href="/work">Back to experience</BackLink>
     <article class="flex flex-col gap-7">
@@ -85,7 +88,16 @@ const typeLine = [...tags, location].filter(Boolean).join(" · ");
       )}
 
       <div class="prose prose-site">
-        {description && <p>{description}</p>}
+        {description &&
+          (Array.isArray(description) ? (
+            <ul>
+              {description.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>{description}</p>
+          ))}
         {highlights && (
           <>
             <h2>What I worked on</h2>

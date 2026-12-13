@@ -39,7 +39,15 @@ const buttonClass =
         {title}
       </a>
     </h3>
-    <p class="text-muted text-sm">{description}</p>
+    {Array.isArray(description) ? (
+      <ul class="text-muted list-disc list-inside text-sm space-y-0.5">
+        {description.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-muted text-sm">{description}</p>
+    )}
     {skills.length > 0 && (
       <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Tech stack">
         {skills.slice(0, 3).map((s) => (

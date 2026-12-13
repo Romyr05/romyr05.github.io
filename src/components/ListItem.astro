@@ -8,7 +8,7 @@ type Props = {
   title: string;
   date: string;
   eyebrow?: string;
-  description?: string;
+  description?: string | string[];
 };
 const { href, title, date, eyebrow, description } = Astro.props;
 const Tag = href ? "a" : "div";
@@ -36,5 +36,14 @@ const Tag = href ? "a" : "div";
   <span class="text-muted font-mono text-xs leading-[1.9] whitespace-nowrap">
     {date}
   </span>
-  {description && <p class="text-muted col-span-full text-sm">{description}</p>}
+  {description &&
+    (Array.isArray(description) ? (
+      <ul class="text-muted col-span-full list-disc list-inside text-sm space-y-0.5">
+        {description.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-muted col-span-full text-sm">{description}</p>
+    ))}
 </Tag>

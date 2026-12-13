@@ -11,7 +11,9 @@ export async function GET(context: APIContext) {
     site: context.site ?? SITE.SOURCE_URL,
     items: posts.map((post) => ({
       title: post.data.title,
-      description: post.data.description,
+      description: Array.isArray(post.data.description)
+        ? post.data.description.join(" ")
+        : post.data.description,
       pubDate: post.data.date,
       link: `/blog/${post.id}/`,
     })),

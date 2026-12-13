@@ -30,11 +30,14 @@ const heroImage = image ?? achievement?.image;
 const context = achievement
   ? [achievement.organizer, achievement.type].filter(Boolean).join(" · ")
   : tags.join(" · ");
+const metaDescription = Array.isArray(description)
+  ? description.join(" ")
+  : description;
 ---
 
 <Layout
   title={title}
-  description={description}
+  description={metaDescription}
   image={image?.src ?? achievement?.image}
   type="article"
 >

@@ -10,7 +10,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      description: z.union([z.string(), z.array(z.string()).min(1)]),
       startDate: z.coerce.date(),
       endDate: z.coerce.date().optional(),
       skills: z.array(z.enum(skillKeys)).default([]),
@@ -29,7 +29,7 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      description: z.union([z.string(), z.array(z.string()).min(1)]),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
       image: image().optional(),
@@ -70,7 +70,7 @@ const work = defineCollection({
       /** Leave out if current */
       endDate: z.coerce.date().optional(),
       /** One line, shown on the home page row */
-      description: z.string().optional(),
+      description: z.union([z.string(), z.array(z.string()).min(1)]).optional(),
       /** Bullets shown on the detail page ("What I worked on") and the CV */
       highlights: z.array(z.string()).optional(),
       skills: z.array(z.enum(skillKeys)).default([]),
